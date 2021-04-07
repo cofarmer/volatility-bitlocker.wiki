@@ -17,3 +17,8 @@ pooltag.txt文件位置：Windbg安装目录的\triage\pooltag.txt
 
 通过调研发现内存池的大小可以通过图中蓝色标记的数值得到。
 
+Volatility可实现导出指定tag的内存池，命令如下：
+
+`python vol.py -f d:\Win10_x64_AES128-XTS.bin --profile=Win10x64_18362 poolpeek -t None`
+
+改命令会输出找到的tag为None的内存池虚拟机地址和内存池大小
