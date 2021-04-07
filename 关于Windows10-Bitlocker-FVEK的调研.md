@@ -8,7 +8,7 @@
 ### 内核调试
 通过VMWare + Windbg进行双击调试，断点参见[https://tribalchicken.net/recovering-bitlocker-keys-on-windows-8-1-and-10/](https://tribalchicken.net/recovering-bitlocker-keys-on-windows-8-1-and-10/)
 得到FVEK所在的内存池，如下图：
-
+![](https://github.com/cofarmer/volatility-bitlocker/blob/master/Dingtalk_20210407165548.jpg)
 图中红色框中的数据为FVEK所在内存池起始位置，内存池tag为"None"，通过Windbg自带的pooltag.txt中查找得知，tag为None的内存池是ExAllocatePool函数申请的内存池
 
 `None - <unknown>    - call to ExAllocatePool`
