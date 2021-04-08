@@ -15,7 +15,7 @@
 
 pooltag.txt文件位置：Windbg安装目录的\triage\pooltag.txt
 
-通过调研发现内存池的大小可以通过图中蓝色标记的数值得到。
+内存池的首部为_POOL_HEADER结构体，池的大小通过结构体中的BlockSize计算出来。现代版本的操作系统中，池分配按照chunk大小(ChunkSize)对齐分配。32位系统的ChunkSize为8字节，64位系统中的ChunkSize为16字节。因此这里的内存池大小为0x50 * 0x10 = 0x500，十进制为1280，通过调研发现，新版本Windows10系统中，Bitlocker FVEK密钥分配的内存池大小在1280到1408之间。
 
 Volatility可实现导出指定tag的内存池，命令如下：
 
